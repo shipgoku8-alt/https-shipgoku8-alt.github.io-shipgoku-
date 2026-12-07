@@ -1,1 +1,146 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHIPGOKU STUDY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#eef3ff;font-family:Arial,sans-serif}
+header{padding:24px 7%;background:#101a30;border-bottom:1px solid #263858}
+.logo{font-size:26px;font-weight:900;color:#55aaff}
+header p{color:#9eacc4}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;padding:12px 17px;border-radius:9px;background:#1d3151;color:white;cursor:pointer;font-weight:bold}
+button:hover{background:#287bd5}
+main{max-width:1100px;margin:auto;padding:25px}
+.hero{padding:30px 0}
+.hero h1{font-size:38px;margin-bottom:10px}
+.hero span{color:#55aaff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#121e34;border:1px solid #273d60;border-radius:15px;padding:20px}
+.card h2{margin-top:0}
+.tag{color:#65b6ff;font-size:13px}
+.content{display:none;margin-top:25px}
+.content.active{display:block}
+.lesson{background:#172640;padding:15px;border-radius:10px;margin:12px 0}
+.question{margin:18px 0;padding:15px;background:#172640;border-radius:10px}
+label{display:block;padding:9px;cursor:pointer}
+#result{color:#65c4ff;font-weight:bold;margin-top:15px}
+footer{text-align:center;padding:30px;color:#71819c}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SHIPGOKU STUDY</div>
+<p>Nền tảng ôn luyện kiến thức lớp 11</p>
+<nav>
+<button onclick="show('home')">Trang chủ</button>
+<button onclick="show('math')">Toán học</button>
+<button onclick="show('physics')">Vật lý</button>
+<button onclick="show('chemistry')">Hóa học</button>
+<button onclick="show('quiz')">Trắc nghiệm</button>
+</nav>
+</header>
+
+<main>
+<section id="home" class="content active">
+<div class="hero">
+<p class="tag">WELCOME TO SHIPGOKU STUDY</p>
+<h1>Học tập thông minh<br><span>Chinh phục lớp 11</span></h1>
+<p>Hệ thống kiến thức và luyện tập Toán – Lý – Hóa học kỳ 1.</p>
+</div>
+<div class="grid">
+<div class="card"><h2>📐 Toán học</h2><p>Hàm số lượng giác, dãy số, giới hạn và các kiến thức liên quan.</p><button onclick="show('math')">Học ngay</button></div>
+<div class="card"><h2>⚡ Vật lý</h2><p>Dao động, sóng và các kiến thức vật lý lớp 11.</p><button onclick="show('physics')">Học ngay</button></div>
+<div class="card"><h2>🧪 Hóa học</h2><p>Cân bằng hóa học, nitrogen và các kiến thức hóa học.</p><button onclick="show('chemistry')">Học ngay</button></div>
+</div>
+</section>
+
+<section id="math" class="content">
+<h1>📐 Toán học lớp 11</h1>
+<div class="lesson"><h3>1. Hàm số lượng giác</h3>
+<p>sin(x), cos(x), tan(x), cot(x) là các hàm số lượng giác cơ bản.</p>
+<p>sin²x + cos²x = 1</p></div>
+<div class="lesson"><h3>2. Dãy số</h3>
+<p>Dãy số là một hàm số xác định trên tập số nguyên dương.</p>
+<p>Cấp số cộng: uₙ = u₁ + (n - 1)d</p></div>
+<div class="lesson"><h3>3. Giới hạn</h3>
+<p>Giới hạn mô tả giá trị mà một dãy số hoặc hàm số tiến tới.</p></div>
+</section>
+
+<section id="physics" class="content">
+<h1>⚡ Vật lý lớp 11</h1>
+<div class="lesson"><h3>1. Dao động điều hòa</h3>
+<p>x = A cos(ωt + φ)</p>
+<p>v = -ωA sin(ωt + φ)</p>
+<p>a = -ω²x</p></div>
+<div class="lesson"><h3>2. Sóng cơ</h3>
+<p>v = λf</p>
+<p>Trong đó λ là bước sóng, f là tần số và v là tốc độ truyền sóng.</p></div>
+<div class="lesson"><h3>3. Năng lượng dao động</h3>
+<p>W = ½mω²A²</p></div>
+</section>
+
+<section id="chemistry" class="content">
+<h1>🧪 Hóa học lớp 11</h1>
+<div class="lesson"><h3>1. Cân bằng hóa học</h3>
+<p>Cân bằng hóa học là trạng thái cân bằng động của phản ứng thuận nghịch.</p></div>
+<div class="lesson"><h3>2. Nitrogen</h3>
+<p>Nitrogen có công thức phân tử N₂, chiếm phần lớn thể tích không khí.</p></div>
+<div class="lesson"><h3>3. Ammonia</h3>
+<p>NH₃ là chất khí có tính base yếu, tan tốt trong nước.</p></div>
+</section>
+
+<section id="quiz" class="content">
+<h1>📝 Trắc nghiệm kiến thức</h1>
+<p>Chọn đáp án đúng cho từng câu hỏi.</p>
+<form id="quizForm">
+<div class="question">
+<p><b>Câu 1:</b> Công thức lượng giác cơ bản là?</p>
+<label><input type="radio" name="q1" value="A"> A. sin²x + cos²x = 1</label>
+<label><input type="radio" name="q1" value="B"> B. sin x + cos x = 1</label>
+<label><input type="radio" name="q1" value="C"> C. sin x × cos x = 1</label>
+</div>
+<div class="question">
+<p><b>Câu 2:</b> Công thức vận tốc của sóng là?</p>
+<label><input type="radio" name="q2" value="A"> A. v = m/a</label>
+<label><input type="radio" name="q2" value="B"> B. v = λf</label>
+<label><input type="radio" name="q2" value="C"> C. v = F/s</label>
+</div>
+<div class="question">
+<p><b>Câu 3:</b> Công thức hóa học của ammonia là?</p>
+<label><input type="radio" name="q3" value="A"> A. NH₃</label>
+<label><input type="radio" name="q3" value="B"> B. NO₂</label>
+<label><input type="radio" name="q3" value="C"> C. N₂O</label>
+</div>
+<button type="submit">Nộp bài</button>
+</form>
+<div id="result"></div>
+</section>
+</main>
+
+<footer>© 2026 SHIPGOKU STUDY | Học tập mỗi ngày</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('.content').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+document.getElementById('quizForm').addEventListener('submit',function(e){
+e.preventDefault();
+const answers={q1:'A',q2:'B',q3:'A'};
+let score=0;
+for(let q in answers){
+const selected=document.querySelector('input[name="'+q+'"]:checked');
+if(selected && selected.value===answers[q]) score++;
+}
+document.getElementById('result').innerText=
+'Bạn đạt '+score+'/3 câu đúng!';
+localStorage.setItem('shipgoku_score',score);
+});
+</script>
+</body>
+</html>
