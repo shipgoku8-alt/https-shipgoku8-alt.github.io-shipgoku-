@@ -4,82 +4,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SHIPGOKU STUDY 2.0</title>
+<title>SHIPGOKU STUDY 2.1</title>
 <style>
-:root{
- --bg:#080d19;--panel:#111c30;--panel2:#172640;
- --text:#edf3ff;--muted:#91a2bd;--blue:#55aaff;
- --border:#263b5c;--green:#45d6a0;
-}
+:root{--bg:#080d19;--panel:#111c30;--panel2:#192a45;--text:#edf3ff;--muted:#9aabc4;--blue:#55aaff;--border:#293e60;--green:#45d6a0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif}
-header{background:#101a2d;border-bottom:1px solid var(--border);
- padding:20px 6%;position:sticky;top:0;z-index:5}
-.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;color:var(--blue);letter-spacing:1px}
-.logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:4px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-button{border:1px solid var(--border);background:#1a2a45;color:white;
- padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:700;transition:.2s}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{background:#101a2d;border-bottom:1px solid var(--border);padding:18px 5%;position:sticky;top:0;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:24px;font-weight:900;color:var(--blue);letter-spacing:1px}
+.logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:5px}
+nav,.subjects{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{background:#1b2c48;color:white;border:1px solid var(--border);padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:bold}
 button:hover,button.active{background:#287bd5;border-color:#287bd5}
-main{max-width:1150px;margin:auto;padding:28px 20px 60px}
-.page{display:none}.page.active{display:block;animation:fade .25s}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{padding:35px 28px;border:1px solid var(--border);border-radius:22px;
- background:radial-gradient(circle at 85% 20%,#214c7b,transparent 38%),
- linear-gradient(120deg,#14233c,#101a2d);margin-bottom:25px}
-.hero .tag{color:#76bdff;font-size:12px;letter-spacing:3px;font-weight:bold}
-.hero h1{font-size:clamp(30px,5vw,52px);margin:15px 0}
+main{max-width:1150px;margin:auto;padding:25px 18px 55px}
+.page{display:none}.page.active{display:block;animation:fade .2s}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.hero{padding:35px 28px;border:1px solid var(--border);border-radius:22px;background:radial-gradient(circle at 85% 20%,#214c7b,transparent 38%),linear-gradient(120deg,#14233c,#101a2d);margin-bottom:22px}
+.tag,.muted{color:var(--muted)}
+.tag{color:#76bdff;font-size:12px;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(30px,5vw,50px);margin:15px 0}
 .hero h1 span{color:var(--blue)}
-.hero p{color:var(--muted);line-height:1.7;max-width:650px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--border);
- border-radius:17px;padding:20px;transition:.2s}
-.card:hover{transform:translateY(-3px);border-color:#428ed5}
-.card h3{margin-top:0}
-.card p,.muted{color:var(--muted);line-height:1.7}
-.icon{font-size:30px;margin-bottom:12px}
+.hero p,.card p,.lesson p{line-height:1.75;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card,.lesson,.question{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px;margin:13px 0}
+.card{margin:0}
+.card:hover{border-color:var(--blue)}
+.card h3,.lesson h3{margin-top:0}
+.icon{font-size:30px}
 .section-title{margin:30px 0 15px}
-.section-title p{color:var(--muted)}
-.lesson{background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:20px;margin:13px 0}
-.lesson h3{color:#82c3ff;margin-top:0}
-.lesson p{line-height:1.8;color:#c5d2e6}
-.formula{background:#0b1527;border-left:3px solid var(--blue);
- padding:13px;border-radius:7px;margin:12px 0;color:#9bd0ff;
- font-family:monospace;overflow-wrap:anywhere}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;
- background:#1c3555;color:#91caff;font-size:12px;margin:3px}
-.subject-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.question{background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:19px;margin:15px 0}
-.question p{font-weight:bold;line-height:1.6}
-.option{display:block;padding:12px;margin:8px 0;background:var(--panel2);
- border-radius:9px;cursor:pointer;border:1px solid transparent}
-.option:hover{border-color:var(--blue)}
-.option input{margin-right:9px}
-#result{margin-top:20px;padding:18px;border-radius:12px;
- background:#142b3a;line-height:1.8}
-input[type=search]{background:var(--panel2);color:white;
- border:1px solid var(--border);padding:12px;border-radius:10px;width:100%;margin:12px 0}
+.pill{display:inline-block;background:#1c3555;color:#91caff;border-radius:20px;padding:5px 9px;font-size:12px}
+.formula{background:#091526;border-left:3px solid var(--blue);padding:14px;border-radius:8px;color:#a5d3ff;line-height:1.8;margin:12px 0;overflow-wrap:anywhere}
+.lesson h3{color:#85c5ff}
+input[type=search]{width:100%;padding:13px;background:var(--panel2);color:white;border:1px solid var(--border);border-radius:10px;margin:15px 0}
+.option{display:block;padding:12px;background:var(--panel2);border-radius:9px;margin:8px 0;cursor:pointer}
+.option:hover{outline:1px solid var(--blue)}
+.option input{margin-right:8px}
+#result{background:#142b3a;padding:18px;border-radius:12px;margin-top:18px;line-height:1.8}
 .progress{height:9px;background:#263650;border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:var(--green);width:0;transition:.3s}
-footer{text-align:center;color:#71819c;border-top:1px solid var(--border);
- padding:28px}
-.hidden{display:none}
-@media(max-width:600px){
- header{padding:15px}main{padding:18px 13px}
- nav button{padding:9px;font-size:12px}
- .hero{padding:23px 18px}
-}
+.progress div{height:100%;background:var(--green);width:0}
+footer{text-align:center;padding:25px;color:#71819c;border-top:1px solid var(--border)}
+@media(max-width:600px){header{padding:14px}nav button{font-size:12px;padding:9px}main{padding:18px 12px}.hero{padding:23px 18px}}
 </style>
 </head>
 <body>
 <header>
  <div class="top">
   <div class="logo">SHIPGOKU STUDY<small>LEARN • PRACTICE • IMPROVE</small></div>
-  <span class="pill">GRADE 11 / SEMESTER 1</span>
+  <span class="pill">GRADE 11 · SEMESTER 1</span>
  </div>
  <nav>
   <button class="active" onclick="go('home',this)">Trang chủ</button>
@@ -89,58 +60,54 @@ footer{text-align:center;color:#71819c;border-top:1px solid var(--border);
   <button onclick="go('progress',this)">Tiến độ</button>
  </nav>
 </header>
-
 <main>
 <section id="home" class="page active">
  <div class="hero">
   <div class="tag">WELCOME TO SHIPGOKU STUDY</div>
   <h1>Học tập thông minh.<br><span>Chinh phục lớp 11.</span></h1>
-  <p>Nền tảng ôn luyện Toán, Vật lý và Hóa học. Học lý thuyết, luyện câu hỏi và kiểm tra kiến thức ngay trên một website.</p>
+  <p>Nền tảng học tập Toán, Vật lý và Hóa học. Hệ thống lý thuyết, công thức, ví dụ và bài tập giúp bạn ôn luyện hiệu quả.</p>
   <button onclick="go('theory')">Bắt đầu học →</button>
   <button onclick="go('exam')">Làm bài kiểm tra</button>
  </div>
  <div class="grid">
-  <div class="card"><div class="icon">📐</div><h3>Toán học</h3><p>Lượng giác, dãy số, giới hạn và hình học không gian.</p><button onclick="go('theory');choose('math')">Học Toán</button></div>
-  <div class="card"><div class="icon">⚡</div><h3>Vật lý</h3><p>Dao động điều hòa, sóng và các đại lượng vật lý.</p><button onclick="go('theory');choose('physics')">Học Vật lý</button></div>
-  <div class="card"><div class="icon">🧪</div><h3>Hóa học</h3><p>Cân bằng hóa học, nitrogen, sulfur và hóa hữu cơ.</p><button onclick="go('theory');choose('chemistry')">Học Hóa</button></div>
+  <div class="card"><div class="icon">📐</div><h3>Toán học</h3><p>Hàm số lượng giác, dãy số, giới hạn, hình học.</p><button onclick="go('theory');choose('math')">Học Toán</button></div>
+  <div class="card"><div class="icon">⚡</div><h3>Vật lý</h3><p>Dao động, sóng cơ, sóng âm và năng lượng.</p><button onclick="go('theory');choose('physics')">Học Lý</button></div>
+  <div class="card"><div class="icon">🧪</div><h3>Hóa học</h3><p>Cân bằng, nitrogen, sulfur và hóa hữu cơ.</p><button onclick="go('theory');choose('chemistry')">Học Hóa</button></div>
  </div>
- <div class="section-title"><h2>📊 Kết quả học tập</h2><p>Thống kê điểm kiểm tra được lưu trên thiết bị này.</p></div>
- <div class="card">
-  <h3 id="homeScore">Chưa có bài kiểm tra</h3>
-  <div class="progress"><div id="homeProgress"></div></div>
-  <p id="homeCount" class="muted">Số bài đã làm: 0</p>
- </div>
+ <div class="section-title"><h2>📊 Kết quả học tập</h2></div>
+ <div class="card"><h3 id="homeScore">Chưa có bài kiểm tra</h3><div class="progress"><div id="homeProgress"></div></div><p id="homeCount">Số bài đã làm: 0</p></div>
 </section>
 
 <section id="theory" class="page">
  <h1>📚 Kho lý thuyết</h1>
- <p class="muted">Chọn môn học để xem nội dung ôn tập.</p>
- <div class="subject-buttons">
+ <p class="muted">Chọn môn học và tìm kiếm bài học.</p>
+ <div class="subjects">
   <button onclick="choose('math')">📐 Toán</button>
   <button onclick="choose('physics')">⚡ Vật lý</button>
   <button onclick="choose('chemistry')">🧪 Hóa học</button>
  </div>
+ <input id="search" type="search" placeholder="Tìm kiếm bài học..." oninput="filterLessons()">
  <div id="theoryContent"></div>
 </section>
 
 <section id="practice" class="page">
- <h1>✍️ Luyện tập theo môn</h1>
- <p class="muted">Chọn môn để luyện câu hỏi và xem lời giải.</p>
- <div class="subject-buttons">
-  <button onclick="startPractice('math')">Toán học</button>
-  <button onclick="startPractice('physics')">Vật lý</button>
-  <button onclick="startPractice('chemistry')">Hóa học</button>
+ <h1>✍️ Luyện tập</h1>
+ <p class="muted">Luyện câu hỏi theo từng môn, xem đáp án và giải thích.</p>
+ <div class="subjects">
+  <button onclick="startQuestions('math','practice')">Toán học</button>
+  <button onclick="startQuestions('physics','practice')">Vật lý</button>
+  <button onclick="startQuestions('chemistry','practice')">Hóa học</button>
  </div>
  <div id="practiceContent"></div>
 </section>
 
 <section id="exam" class="page">
- <h1>📝 Kiểm tra kiến thức</h1>
- <p class="muted">Mỗi môn có 5 câu hỏi. Chọn đáp án và nộp bài để xem kết quả.</p>
- <div class="subject-buttons">
-  <button onclick="startExam('math')">Kiểm tra Toán</button>
-  <button onclick="startExam('physics')">Kiểm tra Vật lý</button>
-  <button onclick="startExam('chemistry')">Kiểm tra Hóa</button>
+ <h1>📝 Kiểm tra</h1>
+ <p class="muted">Mỗi đề gồm 10 câu hỏi trắc nghiệm. Hãy chọn đáp án rồi nộp bài.</p>
+ <div class="subjects">
+  <button onclick="startQuestions('math','exam')">Kiểm tra Toán</button>
+  <button onclick="startQuestions('physics','exam')">Kiểm tra Lý</button>
+  <button onclick="startQuestions('chemistry','exam')">Kiểm tra Hóa</button>
  </div>
  <div id="examContent"></div>
 </section>
@@ -148,78 +115,105 @@ footer{text-align:center;color:#71819c;border-top:1px solid var(--border);
 <section id="progress" class="page">
  <h1>📈 Tiến độ học tập</h1>
  <div class="grid">
-  <div class="card"><p class="muted">Số bài đã làm</p><h2 id="total">0</h2></div>
-  <div class="card"><p class="muted">Điểm cao nhất</p><h2 id="best">0</h2></div>
-  <div class="card"><p class="muted">Điểm gần nhất</p><h2 id="last">0</h2></div>
+  <div class="card"><p>Số bài đã làm</p><h2 id="total">0</h2></div>
+  <div class="card"><p>Điểm cao nhất / 10</p><h2 id="best">0</h2></div>
+  <div class="card"><p>Điểm gần nhất / 10</p><h2 id="last">0</h2></div>
  </div>
- <div class="section-title"><h2>Lịch sử kiểm tra</h2></div>
+ <h2 class="section-title">Lịch sử kiểm tra</h2>
  <div id="history"></div>
- <button onclick="clearHistory()">Xóa lịch sử trên thiết bị</button>
+ <button onclick="clearHistory()">Xóa lịch sử</button>
 </section>
 </main>
-
 <footer>© 2026 SHIPGOKU STUDY · LEARN EVERY DAY</footer>
 
 <script>
 const lessons={
 math:[
-['Hàm số lượng giác','Các hàm số lượng giác cơ bản gồm sin, cos, tan và cot.','sin²x + cos²x = 1','Hàm sin và cos có chu kỳ 2π. Hàm tan và cot có chu kỳ π. Khi giải phương trình lượng giác, cần chú ý điều kiện xác định.'],
-['Phương trình lượng giác','Phương trình lượng giác cơ bản thường gặp: sin x = a, cos x = a, tan x = a.','sin x = sin α ⇔ x = α + k2π hoặc x = π - α + k2π (k ∈ Z)','Khi giải cần xét điều kiện của a và viết đầy đủ họ nghiệm.'],
-['Dãy số và cấp số cộng','Dãy số là một hàm số xác định trên tập số nguyên dương. Cấp số cộng có hiệu giữa hai số hạng liên tiếp không đổi.','uₙ = u₁ + (n - 1)d','Tổng n số hạng đầu: Sₙ = n(u₁ + uₙ)/2.'],
-['Cấp số nhân','Cấp số nhân là dãy số mà tỉ số giữa hai số hạng liên tiếp không đổi.','uₙ = u₁ × qⁿ⁻¹','Nếu q ≠ 1 thì Sₙ = u₁(1 - qⁿ)/(1 - q).'],
-['Giới hạn','Giới hạn mô tả giá trị mà một dãy số hoặc hàm số tiến tới.','lim (1/n) = 0 khi n → +∞','Khi tính giới hạn, có thể sử dụng các quy tắc tổng, hiệu, tích và thương khi thỏa điều kiện.'],
-['Hình học không gian','Hai mặt phẳng có thể song song, trùng nhau hoặc cắt nhau. Đường thẳng song song mặt phẳng khi chúng không có điểm chung và đường thẳng không nằm trong mặt phẳng.','a ∥ (P) nếu a không thuộc (P) và tồn tại đường thẳng trong (P) song song với a','Cần phân biệt quan hệ song song giữa hai đường thẳng, đường thẳng với mặt phẳng và hai mặt phẳng.']
+["Hàm số lượng giác","Các hàm số lượng giác gồm sin, cos, tan và cot. Chúng mô tả mối liên hệ giữa góc và giá trị lượng giác tương ứng.","sin²x + cos²x = 1\n1 + tan²x = 1/cos²x\n1 + cot²x = 1/sin²x","Ví dụ: sin 30° = 1/2; cos 60° = 1/2.","Sin và cos có chu kỳ 2π; tan và cot có chu kỳ π."],
+["Phương trình lượng giác cơ bản","Các phương trình cơ bản gồm sin x = a, cos x = a, tan x = a và cot x = a.","sin x = sin α ⇔ x = α + k2π hoặc x = π - α + k2π\ncos x = cos α ⇔ x = ±α + k2π","sin x = 1/2 có nghiệm x = π/6 + k2π hoặc x = 5π/6 + k2π.","Luôn xét điều kiện xác định và đơn vị góc."],
+["Dãy số","Dãy số là một hàm số xác định trên tập hợp các số nguyên dương. Mỗi số hạng được ký hiệu uₙ.","u₁, u₂, u₃, ..., uₙ","Dãy 2, 4, 6, 8,... có uₙ = 2n.","Dãy số có thể cho bằng công thức tổng quát hoặc công thức truy hồi."],
+["Cấp số cộng","Cấp số cộng là dãy số mà hiệu của hai số hạng liên tiếp bằng một hằng số d, gọi là công sai.","uₙ = u₁ + (n - 1)d\nSₙ = n(u₁ + uₙ)/2","Dãy 2, 5, 8, 11,... có công sai d = 3.","Nếu d > 0 dãy tăng; nếu d < 0 dãy giảm."],
+["Cấp số nhân","Cấp số nhân là dãy số mà tỉ số của hai số hạng liên tiếp bằng hằng số q, gọi là công bội.","uₙ = u₁ × qⁿ⁻¹\nSₙ = u₁(1-qⁿ)/(1-q), q ≠ 1","Dãy 3, 6, 12, 24,... có công bội q = 2.","Nếu q = 1 thì Sₙ = nu₁."],
+["Giới hạn dãy số","Giới hạn của dãy số là giá trị mà các số hạng tiến gần tới khi n tăng không giới hạn.","lim (1/n) = 0\nlim (1/n²) = 0\nlim qⁿ = 0 khi |q| < 1","Dãy 1, 1/2, 1/3,... tiến dần về 0.","Có thể sử dụng quy tắc giới hạn của tổng, hiệu, tích và thương."],
+["Giới hạn hàm số","Giới hạn hàm số mô tả giá trị mà f(x) tiến gần tới khi x tiến gần một điểm xác định.","lim [f(x)+g(x)] = lim f(x) + lim g(x)\nlim [f(x)g(x)] = lim f(x) × lim g(x)","lim(x + 2) = 5 khi x tiến tới 3.","Phân biệt giới hạn một phía và giới hạn hai phía."],
+["Hàm số liên tục","Hàm số f liên tục tại x₀ khi f(x₀) xác định và giới hạn của f(x) tại x₀ tồn tại, bằng f(x₀).","lim f(x) = f(x₀) khi x → x₀","Hàm f(x) = x² liên tục tại mọi số thực.","Hàm đa thức liên tục trên tập số thực."],
+["Đường thẳng và mặt phẳng","Trong không gian, một mặt phẳng được xác định bởi ba điểm không thẳng hàng, một đường thẳng và một điểm ngoài nó, hoặc hai đường thẳng cắt nhau.","Ký hiệu mặt phẳng: (P), (ABC)","Ba điểm A, B, C không thẳng hàng xác định mặt phẳng (ABC).","Các quan hệ cơ bản gồm thuộc, giao nhau và song song."],
+["Hai đường thẳng song song","Hai đường thẳng song song là hai đường thẳng cùng nằm trong một mặt phẳng và không có điểm chung.","a ∥ b","Trong hình bình hành ABCD, AB ∥ CD.","Hai đường thẳng chéo nhau không được xem là song song."],
+["Đường thẳng song song mặt phẳng","Đường thẳng a song song với mặt phẳng (P) khi chúng không có điểm chung và a không nằm trong (P).","a ∥ (P)","Có thể chứng minh bằng cách tìm đường thẳng b thuộc (P) sao cho a ∥ b.","Cần kiểm tra đường thẳng không nằm trong mặt phẳng."]
 ],
 physics:[
-['Dao động điều hòa','Dao động điều hòa là dao động mà li độ biến thiên theo hàm sin hoặc cos của thời gian.','x = A cos(ωt + φ)','A là biên độ, ω là tần số góc, φ là pha ban đầu. Chu kỳ T = 2π/ω và tần số f = 1/T.'],
-['Vận tốc và gia tốc','Vận tốc và gia tốc trong dao động điều hòa thay đổi theo thời gian.','v = -ωA sin(ωt + φ)\\na = -ω²x','Ở vị trí cân bằng, tốc độ đạt cực đại. Ở hai biên, vận tốc bằng 0 và độ lớn gia tốc cực đại.'],
-['Năng lượng dao động','Cơ năng của con lắc lò xo lý tưởng được bảo toàn khi bỏ qua ma sát.','W = ½mω²A²','Động năng và thế năng chuyển hóa qua lại trong quá trình dao động.'],
-['Sóng cơ','Sóng cơ là sự lan truyền dao động cơ trong môi trường vật chất.','v = λf = λ/T','Sóng truyền năng lượng, không truyền vật chất theo phương truyền sóng.'],
-['Sóng âm','Âm là sóng cơ có thể truyền trong môi trường vật chất. Tai người thường nghe được âm có tần số khoảng 20 Hz đến 20 000 Hz.','v = λf','Độ cao liên quan đến tần số; độ to liên quan đến cường độ âm và cảm nhận của tai.'],
-['Giao thoa sóng','Giao thoa là hiện tượng hai sóng kết hợp gặp nhau tạo ra các vị trí dao động tăng cường hoặc triệt tiêu.','Hai nguồn kết hợp có cùng tần số và độ lệch pha không đổi theo thời gian.','Với hai nguồn cùng pha, điều kiện cực đại: d₂ - d₁ = kλ; cực tiểu: d₂ - d₁ = (k + ½)λ.']
+["Dao động điều hòa","Dao động điều hòa là dao động mà li độ biến thiên theo hàm sin hoặc cos của thời gian.","x = A cos(ωt + φ)\nω = 2π/T = 2πf","Nếu A = 5 cm, ω = 2 rad/s và φ = 0 thì x = 5cos(2t) cm.","A là biên độ, ω là tần số góc, φ là pha ban đầu."],
+["Chu kỳ và tần số","Chu kỳ là thời gian thực hiện một dao động toàn phần. Tần số là số dao động trong một giây.","T = 1/f\nf = 1/T\nω = 2πf","Vật thực hiện 10 dao động trong 5 giây thì f = 2 Hz, T = 0,5 s.","Chu kỳ có đơn vị giây; tần số có đơn vị Hz."],
+["Vận tốc và gia tốc","Vận tốc cho biết tốc độ thay đổi li độ. Gia tốc luôn hướng về vị trí cân bằng trong dao động điều hòa.","v = -ωA sin(ωt + φ)\na = -ω²x\nvmax = ωA","Tại vị trí cân bằng, tốc độ đạt cực đại.","Ở hai biên, vận tốc bằng 0 và độ lớn gia tốc cực đại."],
+["Năng lượng dao động","Trong dao động điều hòa lý tưởng, động năng và thế năng chuyển hóa qua lại; cơ năng được bảo toàn.","W = 1/2 mω²A²\nWt = 1/2 mω²x²\nWđ = W - Wt","Khi vật qua vị trí cân bằng, động năng đạt cực đại.","Cơ năng tỉ lệ với bình phương biên độ."],
+["Con lắc lò xo","Con lắc lò xo gồm vật nặng gắn với lò xo. Lực đàn hồi tạo ra dao động quanh vị trí cân bằng.","F = -kx\nω = √(k/m)\nT = 2π√(m/k)","Khi độ cứng lò xo tăng, khối lượng không đổi thì chu kỳ giảm.","Công thức áp dụng cho con lắc lò xo lý tưởng."],
+["Dao động tắt dần và cưỡng bức","Dao động tắt dần có biên độ giảm do lực cản. Dao động cưỡng bức xảy ra dưới tác dụng của ngoại lực tuần hoàn.","Cộng hưởng khi tần số ngoại lực phù hợp với tần số riêng.","Con lắc dao động trong không khí thường giảm biên độ dần.","Cộng hưởng là hiện tượng cần chú ý trong kỹ thuật và đời sống."],
+["Sóng cơ","Sóng cơ là sự lan truyền dao động cơ trong môi trường vật chất. Sóng truyền năng lượng chứ không vận chuyển vật chất theo phương truyền sóng.","v = λf\nλ = vT","Sóng có f = 5 Hz, λ = 2 m thì v = 10 m/s.","Sóng cơ không truyền được trong chân không."],
+["Sóng ngang và sóng dọc","Sóng ngang có phương dao động vuông góc với phương truyền sóng; sóng dọc có phương dao động song song.","Sóng ngang: dao động vuông góc.\nSóng dọc: dao động song song.","Sóng trên dây là ví dụ quen thuộc về sóng ngang.","Sóng âm trong không khí là sóng dọc."],
+["Sóng âm","Sóng âm là sóng cơ do vật dao động phát ra và truyền trong môi trường vật chất.","v = λf","Âm có tần số lớn thường được cảm nhận là âm cao.","Độ cao phụ thuộc tần số; độ to liên quan cường độ âm."],
+["Giao thoa sóng","Giao thoa là hiện tượng hai sóng kết hợp gặp nhau, tạo ra vị trí dao động tăng cường hoặc triệt tiêu.","Cực đại: d₂ - d₁ = kλ\nCực tiểu: d₂ - d₁ = (k + 1/2)λ","Hai nguồn cùng pha có thể tạo ra các đường cực đại và cực tiểu xen kẽ.","Công thức trên áp dụng cho hai nguồn kết hợp cùng pha."],
+["Sóng dừng","Sóng dừng hình thành do giao thoa giữa sóng tới và sóng phản xạ truyền ngược chiều trên cùng một phương.","Hai nút liên tiếp cách nhau λ/2.\nNút và bụng gần nhau cách λ/4.","Dây đàn có thể hình thành sóng dừng khi được kích thích phù hợp.","Nút luôn đứng yên; bụng dao động với biên độ cực đại."]
 ],
 chemistry:[
-['Cân bằng hóa học','Phản ứng thuận nghịch xảy ra theo hai chiều. Cân bằng hóa học là trạng thái tốc độ phản ứng thuận bằng tốc độ phản ứng nghịch.','v thuận = v nghịch','Khi đạt cân bằng, nồng độ các chất không đổi theo thời gian nếu điều kiện bên ngoài không đổi.'],
-['Nguyên lý chuyển dịch cân bằng','Khi một hệ cân bằng chịu tác động từ bên ngoài, cân bằng chuyển dịch theo chiều làm giảm tác động đó.','Các yếu tố: nồng độ, nhiệt độ, áp suất.','Chất xúc tác không làm chuyển dịch cân bằng, chỉ giúp hệ đạt cân bằng nhanh hơn.'],
-['Nitrogen','Nitrogen có công thức phân tử N₂, là thành phần chính của không khí.','N₂ có liên kết ba rất bền.','Nitrogen có thể phản ứng với hydrogen tạo ammonia trong điều kiện thích hợp.'],
-['Ammonia','Ammonia có công thức NH₃, là chất khí không màu, tan tốt trong nước và có tính base yếu.','NH₃ + H₂O ⇌ NH₄⁺ + OH⁻','Ammonia phản ứng với acid tạo muối ammonium. Ví dụ: NH₃ + HCl → NH₄Cl.'],
-['Sulfur và sulfur dioxide','Sulfur có nhiều số oxi hóa. Sulfur dioxide (SO₂) là oxide có tính acid.','SO₂ + H₂O ⇌ H₂SO₃','SO₂ có thể gây ô nhiễm không khí và góp phần hình thành mưa acid.'],
-['Đại cương hóa học hữu cơ','Hợp chất hữu cơ là hợp chất của carbon, trừ một số hợp chất đơn giản như CO, CO₂, muối carbonate.','Các loại công thức: phân tử, cấu tạo và thu gọn.','Phân loại hợp chất hữu cơ dựa vào thành phần nguyên tố và cấu tạo phân tử.']
+["Cân bằng hóa học","Phản ứng thuận nghịch diễn ra theo hai chiều. Khi tốc độ phản ứng thuận bằng tốc độ phản ứng nghịch, hệ đạt cân bằng động.","v thuận = v nghịch\nN₂ + 3H₂ ⇌ 2NH₃","Trong phản ứng thuận nghịch, các chất vẫn phản ứng ở trạng thái cân bằng.","Nồng độ các chất không đổi theo thời gian tại cân bằng."],
+["Hằng số cân bằng","Hằng số cân bằng biểu diễn mối liên hệ giữa nồng độ các chất tại trạng thái cân bằng.","aA + bB ⇌ cC + dD\nKc = [C]^c[D]^d / ([A]^a[B]^b)","Với A + B ⇌ C thì Kc = [C]/([A][B]).","Dùng nồng độ cân bằng; không đưa chất rắn tinh khiết vào biểu thức."],
+["Nguyên lý Le Chatelier","Khi hệ cân bằng chịu tác động bên ngoài, cân bằng chuyển dịch theo chiều làm giảm tác động đó.","Yếu tố: nồng độ, áp suất và nhiệt độ.","Tăng nồng độ chất tham gia thường làm cân bằng chuyển dịch theo chiều tiêu thụ chất đó.","Chất xúc tác không làm thay đổi vị trí cân bằng."],
+["Sự điện li","Sự điện li là quá trình chất phân li thành ion khi tan trong nước hoặc nóng chảy.","NaCl → Na⁺ + Cl⁻\nHCl → H⁺ + Cl⁻","Dung dịch NaCl dẫn điện vì có các ion chuyển động tự do.","Chất điện li mạnh phân li gần như hoàn toàn; chất điện li yếu phân li một phần."],
+["Acid và base","Theo Brønsted–Lowry, acid là chất cho proton H⁺, base là chất nhận proton H⁺.","NH₃ + H₂O ⇌ NH₄⁺ + OH⁻","NH₃ là base vì nhận proton từ nước.","Không phải mọi base đều chứa nhóm OH trong công thức."],
+["Nitrogen","Nitrogen là nguyên tố nhóm VA, có công thức phân tử N₂. Phân tử nitrogen có liên kết ba bền vững.","N₂ + 3H₂ ⇌ 2NH₃","Nitrogen chiếm khoảng 78% thể tích không khí khô.","Nitrogen có nhiều số oxi hóa trong hợp chất."],
+["Ammonia","Ammonia NH₃ là khí không màu, mùi khai, tan tốt trong nước và có tính base yếu.","NH₃ + H₂O ⇌ NH₄⁺ + OH⁻\nNH₃ + HCl → NH₄Cl","NH₃ phản ứng với HCl tạo ammonium chloride.","Muối ammonium chứa ion NH₄⁺."],
+["Sulfur","Sulfur là phi kim có nhiều số oxi hóa, tham gia các phản ứng tạo hợp chất quan trọng.","S + O₂ → SO₂","Sulfur cháy trong oxygen tạo sulfur dioxide.","Sulfur có thể thể hiện tính oxi hóa hoặc tính khử tùy phản ứng."],
+["Sulfur dioxide","SO₂ là oxide acid, có thể tan trong nước tạo sulfurous acid và có tính khử trong nhiều phản ứng.","SO₂ + H₂O ⇌ H₂SO₃","SO₂ có thể phản ứng với base tạo muối sulfite hoặc hydrogensulfite.","SO₂ là khí gây ô nhiễm, góp phần hình thành mưa acid."],
+["Sulfuric acid","H₂SO₄ là acid mạnh. Acid đặc, nóng còn có tính oxi hóa mạnh.","H₂SO₄ → 2H⁺ + SO₄²⁻","H₂SO₄ loãng phản ứng với một số kim loại tạo muối và H₂.","Khi pha loãng, luôn rót từ từ acid vào nước, không làm ngược lại."],
+["Đại cương hóa hữu cơ","Hợp chất hữu cơ là hợp chất của carbon, trừ một số hợp chất đơn giản như CO, CO₂ và muối carbonate.","Công thức phân tử cho biết số nguyên tử; công thức cấu tạo cho biết cách liên kết.","CH₄ là methane, gồm một carbon và bốn hydrogen.","Cấu trúc phân tử ảnh hưởng đến tính chất hợp chất."],
+["Hydrocarbon","Hydrocarbon là hợp chất chỉ chứa carbon và hydrogen. Các nhóm cơ bản gồm alkane, alkene, alkyne và arene.","Alkane: CₙH₂ₙ₊₂\nAlkene: CₙH₂ₙ\nAlkyne: CₙH₂ₙ₋₂","CH₄ là alkane; C₂H₄ là alkene; C₂H₂ là alkyne.","Công thức tổng quát trên áp dụng cho các dãy mạch hở tương ứng."]
 ]
 };
 
 const questions={
 math:[
-['Nghiệm tổng quát của sin x = 0 là gì?',['x = kπ','x = π/2 + kπ','x = 2kπ + π/2'],'A','Sin x bằng 0 khi x là bội nguyên của π.'],
-['Công thức số hạng tổng quát cấp số cộng là?',['uₙ = u₁qⁿ','uₙ = u₁ + (n - 1)d','uₙ = u₁n²'],'B','Cấp số cộng có công sai d.'],
-['Nếu u₁ = 2, d = 3 thì u₄ bằng?',['8','9','11'],'C','u₄ = 2 + 3 × 3 = 11.'],
-['Giới hạn của 1/n khi n tiến tới vô cực là?',['0','1','Vô cực'],'A','Phân số có tử cố định và mẫu tiến tới vô cực có giới hạn bằng 0.'],
-['Chu kỳ của hàm số y = sin x là?',['π','2π','4π'],'B','Hàm sin có chu kỳ 2π.']
+["sin²x + cos²x bằng bao nhiêu?",["0","1","2"],"B","Đây là hệ thức lượng giác cơ bản."],
+["Chu kỳ của hàm sin là?",["π","2π","4π"],"B","Hàm sin có chu kỳ 2π."],
+["Công thức số hạng cấp số cộng?",["u₁+(n-1)d","u₁qⁿ","u₁/n"],"A","uₙ = u₁ + (n - 1)d."],
+["Dãy 2, 5, 8 có công sai?",["2","3","5"],"B","Hiệu hai số liên tiếp là 3."],
+["Công bội của 3, 6, 12 là?",["2","3","6"],"A","6/3 = 2 và 12/6 = 2."],
+["lim 1/n khi n tiến tới vô cực?",["0","1","Vô cực"],"A","Phân số có tử cố định và mẫu tiến tới vô cực."],
+["Hàm số liên tục tại x₀ khi?",["Giới hạn bằng f(x₀)","f(x₀)=0","Không xác định"],"A","Giới hạn phải tồn tại và bằng giá trị hàm tại điểm đó."],
+["Ba điểm không thẳng hàng xác định?",["Một mặt phẳng","Hai mặt phẳng","Một đường thẳng"],"A","Đây là một cách xác định mặt phẳng."],
+["Trong hình bình hành ABCD, AB song song?",["AD","BC","CD"],"C","Hai cạnh đối của hình bình hành song song."],
+["Chu kỳ hàm tan là?",["π","2π","4π"],"A","Hàm tan có chu kỳ π."]
 ],
 physics:[
-['Trong dao động điều hòa, gia tốc được tính bằng?',['a = ωx','a = -ω²x','a = ω²A'],'B','Gia tốc luôn hướng về vị trí cân bằng: a = -ω²x.'],
-['Công thức liên hệ chu kỳ và tần số là?',['T = 1/f','T = f','T = 2f'],'A','Chu kỳ là nghịch đảo của tần số.'],
-['Công thức tốc độ truyền sóng là?',['v = λf','v = λ/f','v = f/λ'],'A','Tốc độ bằng bước sóng nhân tần số.'],
-['Ở vị trí cân bằng của dao động điều hòa, đại lượng nào đạt cực đại?',['Thế năng','Tốc độ','Độ lớn li độ'],'B','Ở vị trí cân bằng, tốc độ đạt cực đại.'],
-['Sóng cơ truyền được trong môi trường nào?',['Chân không','Môi trường vật chất','Chỉ không khí'],'B','Sóng cơ cần môi trường vật chất để truyền.']
+["Công thức gia tốc dao động điều hòa?",["a=ωx","a=-ω²x","a=ω²A"],"B","Gia tốc luôn hướng về vị trí cân bằng."],
+["Liên hệ chu kỳ và tần số?",["T=1/f","T=f","T=2f"],"A","Chu kỳ là nghịch đảo tần số."],
+["Tốc độ truyền sóng?",["v=λf","v=λ/f","v=f/λ"],"A","Tốc độ bằng bước sóng nhân tần số."],
+["Ở vị trí cân bằng, đại lượng nào cực đại?",["Thế năng","Tốc độ","Li độ"],"B","Tốc độ đạt cực đại tại vị trí cân bằng."],
+["Sóng cơ truyền được trong?",["Chân không","Môi trường vật chất","Mọi môi trường"],"B","Sóng cơ cần môi trường vật chất."],
+["Sóng âm trong không khí là sóng?",["Ngang","Dọc","Điện từ"],"B","Phương dao động của các phần tử không khí song song phương truyền."],
+["Hai nút sóng dừng liên tiếp cách nhau?",["λ/4","λ/2","λ"],"B","Khoảng cách hai nút liên tiếp bằng nửa bước sóng."],
+["Đơn vị tần số là?",["Hz","N","J"],"A","Tần số có đơn vị hertz."],
+["Cơ năng dao động điều hòa tỉ lệ với?",["A","A²","1/A"],"B","W = 1/2 mω²A²."],
+["Sóng truyền năng lượng hay vật chất?",["Năng lượng","Vật chất theo sóng","Cả khối vật chất"],"A","Sóng truyền năng lượng, không mang vật chất đi theo."]
 ],
 chemistry:[
-['Công thức hóa học của ammonia là?',['NH₃','NO₂','N₂O'],'A','Ammonia có công thức phân tử NH₃.'],
-['Tại trạng thái cân bằng hóa học, điều gì đúng?',['Phản ứng dừng hoàn toàn','Tốc độ thuận bằng tốc độ nghịch','Nồng độ các chất bằng nhau'],'B','Cân bằng hóa học là cân bằng động.'],
-['Chất xúc tác ảnh hưởng thế nào đến cân bằng?',['Làm cân bằng chuyển dịch','Không làm chuyển dịch cân bằng','Làm phản ứng nghịch biến mất'],'B','Chất xúc tác làm tăng tốc độ cả hai chiều.'],
-['Số oxi hóa của nitrogen trong NH₃ là?',['-3','+3','+5'],'A','Hydrogen có số oxi hóa +1 nên nitrogen là -3.'],
-['SO₂ thuộc loại hợp chất nào?',['Oxide acid','Oxide base','Muối'],'A','SO₂ là oxide acid, có thể tạo acid khi phản ứng với nước.']
+["Công thức ammonia?",["NH₃","NO₂","N₂O"],"A","Ammonia có công thức NH₃."],
+["Ở cân bằng hóa học?",["Phản ứng dừng","Tốc độ thuận bằng nghịch","Nồng độ bằng nhau"],"B","Đây là trạng thái cân bằng động."],
+["Chất xúc tác làm gì?",["Chuyển dịch cân bằng","Tăng tốc độ đạt cân bằng","Thay đổi Kc"],"B","Chất xúc tác không làm chuyển dịch cân bằng."],
+["Số oxi hóa của N trong NH₃?",["-3","+3","+5"],"A","Tổng số oxi hóa bằng 0; H là +1."],
+["SO₂ là loại oxide?",["Acid","Base","Lưỡng tính"],"A","SO₂ là oxide acid."],
+["Ion ammonium là?",["NH₄⁺","NO₃⁻","OH⁻"],"A","Ion ammonium có công thức NH₄⁺."],
+["Liên kết trong phân tử N₂?",["Đơn","Đôi","Ba"],"C","Hai nguyên tử nitrogen liên kết ba."],
+["Dung dịch NaCl dẫn điện vì?",["Có electron tự do","Có ion chuyển động","Có phân tử khí"],"B","Các ion chuyển động tự do mang điện tích."],
+["Công thức sulfuric acid?",["H₂SO₄","H₂SO₃","HCl"],"A","H₂SO₄ là sulfuric acid."],
+["CH₄ thuộc loại?",["Alkane","Alkene","Alkyne"],"A","Methane là alkane đơn giản nhất."]
 ]
 };
 
-let currentSubject='math';
-let currentQuestions=[];
-let currentMode='exam';
-
+let currentSubject='math',currentQuestions=[],currentMode='exam';
 function go(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
  if(btn)btn.classList.add('active');
  if(id==='progress')renderProgress();
  if(id==='home')renderHome();
@@ -228,94 +222,80 @@ function go(id,btn){
 function choose(subject){
  currentSubject=subject;
  const names={math:'Toán học',physics:'Vật lý',chemistry:'Hóa học'};
- let html='<h2>'+names[subject]+'</h2>';
- lessons[subject].forEach((l,i)=>{
+ document.getElementById('search').value='';
+ renderLessons(lessons[subject],names[subject]);
+}
+function renderLessons(data,name){
+ let html='<h2>'+name+'</h2>';
+ data.forEach((l,i)=>{
   html+=`<article class="lesson">
   <span class="pill">BÀI ${i+1}</span><h3>${l[0]}</h3>
-  <p>${l[1]}</p><div class="formula">${l[2].replaceAll('\\n','<br>')}</div>
-  <p>${l[3]}</p></article>`;
+  <p>${l[1]}</p><div class="formula">${l[2].replace(/\n/g,'<br>')}</div>
+  <p><b>Ví dụ:</b> ${l[3]}</p><p><b>Ghi nhớ:</b> ${l[4]}</p></article>`;
  });
  document.getElementById('theoryContent').innerHTML=html;
 }
-function startPractice(subject){
- currentSubject=subject;currentMode='practice';
- renderQuestions(subject,'practiceContent',false);
+function filterLessons(){
+ const key=document.getElementById('search').value.toLowerCase();
+ const data=lessons[currentSubject].filter(l=>l.join(' ').toLowerCase().includes(key));
+ renderLessons(data,'Kết quả tìm kiếm');
 }
-function startExam(subject){
- currentSubject=subject;currentMode='exam';
- renderQuestions(subject,'examContent',true);
-}
-function renderQuestions(subject,target,exam){
- currentQuestions=questions[subject];
+function startQuestions(subject,mode){
+ currentSubject=subject;currentMode=mode;currentQuestions=questions[subject];
+ const target=mode==='exam'?'examContent':'practiceContent';
  let html='<h2>'+({math:'📐 Toán học',physics:'⚡ Vật lý',chemistry:'🧪 Hóa học'}[subject])+'</h2>';
  currentQuestions.forEach((q,i)=>{
-  html+=`<div class="question" id="q${i}">
-   <p>Câu ${i+1}. ${q[0]}</p>`;
-  q[1].forEach((op,j)=>{
-   html+=`<label class="option"><input type="radio" name="q${i}" value="${'ABC'[j]}"> ${'ABC'[j]}. ${op}</label>`;
-  });
-  html+=`<div class="muted hidden" id="explain${i}"></div></div>`;
+  html+=`<div class="question"><p>Câu ${i+1}. ${q[0]}</p>`;
+  q[1].forEach((a,j)=>html+=`<label class="option"><input type="radio" name="q${i}" value="${'ABC'[j]}"> ${'ABC'[j]}. ${a}</label>`);
+  html+=`<div id="ex${i}" class="muted"></div></div>`;
  });
- html+=`<button onclick="submitAnswers('${target}',${exam})">${exam?'Nộp bài kiểm tra':'Kiểm tra đáp án'}</button>
- <div id="${target}Result"></div>`;
+ html+=`<button onclick="submitAnswers('${target}')">Nộp bài</button><div id="${target}Result"></div>`;
  document.getElementById(target).innerHTML=html;
- document.getElementById(target).scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById(target).scrollIntoView({behavior:'smooth'});
 }
-function submitAnswers(target,exam){
+function submitAnswers(target){
  let score=0,details='';
  currentQuestions.forEach((q,i)=>{
   const selected=document.querySelector('input[name="q'+i+'"]:checked');
-  const correct=q[2];
-  const ok=selected&&selected.value===correct;
+  const ok=selected&&selected.value===q[2];
   if(ok)score++;
-  details+=`<p><b>Câu ${i+1}:</b> ${ok?'✅ Đúng':'❌ Chưa đúng'}<br>
-  Đáp án: ${correct}. ${q[1]['ABC'.indexOf(correct)]}<br>
-  <span class="muted">${q[3]}</span></p>`;
-  document.getElementById('explain'+i).innerHTML=
-  `<p>${ok?'✅ Chính xác':'❌ Đáp án đúng: '+correct}<br>${q[3]}</p>`;
-  document.getElementById('explain'+i).classList.remove('hidden');
+  details+=`<p><b>Câu ${i+1}:</b> ${ok?'✅ Đúng':'❌ Sai'}<br>Đáp án ${q[2]}: ${q[1]['ABC'.indexOf(q[2])]}<br><span class="muted">${q[3]}</span></p>`;
+  document.getElementById('ex'+i).innerHTML=details.substring(details.lastIndexOf('<p>'));
  });
  const percent=Math.round(score/currentQuestions.length*100);
- document.getElementById(target+'Result').innerHTML=
- `<div id="result"><h2>Kết quả: ${score}/${currentQuestions.length}</h2>
- <h3>${percent}% chính xác</h3>${details}</div>`;
- if(exam)saveResult(currentSubject,score,currentQuestions.length);
+ document.getElementById(target+'Result').innerHTML=`<div id="result"><h2>Kết quả: ${score}/${currentQuestions.length}</h2><h3>${percent}% chính xác</h3>${details}</div>`;
+ if(currentMode==='exam')saveResult(currentSubject,score,currentQuestions.length);
 }
 function getHistory(){
- try{return JSON.parse(localStorage.getItem('sg_history')||'[]')}
- catch(e){return []}
+ try{return JSON.parse(localStorage.getItem('sg_history')||'[]')}catch(e){return []}
 }
 function saveResult(subject,score,total){
- let history=getHistory();
- history.unshift({subject,score,total,date:new Date().toLocaleString('vi-VN')});
- localStorage.setItem('sg_history',JSON.stringify(history.slice(0,50)));
+ let h=getHistory();
+ h.unshift({subject,score,total,date:new Date().toLocaleString('vi-VN')});
+ localStorage.setItem('sg_history',JSON.stringify(h.slice(0,50)));
  renderProgress();renderHome();
 }
 function renderProgress(){
- let h=getHistory();
- let scores=h.map(x=>x.score/x.total*10);
+ let h=getHistory(),scores=h.map(x=>x.score/x.total*10);
  document.getElementById('total').innerText=h.length;
  document.getElementById('best').innerText=scores.length?Math.max(...scores).toFixed(1):'0';
  document.getElementById('last').innerText=scores.length?scores[0].toFixed(1):'0';
- document.getElementById('history').innerHTML=h.length?h.map(x=>
- `<div class="lesson"><b>${{math:'Toán',physics:'Vật lý',chemistry:'Hóa học'}[x.subject]}</b>
- <span class="pill">${x.score}/${x.total} câu</span><p class="muted">${x.date}</p></div>`
- ).join(''):'<p class="muted">Bạn chưa làm bài kiểm tra nào.</p>';
+ document.getElementById('history').innerHTML=h.length?h.map(x=>`<div class="lesson"><b>${{math:'Toán',physics:'Vật lý',chemistry:'Hóa học'}[x.subject]}</b> <span class="pill">${x.score}/${x.total} câu</span><p>${x.date}</p></div>`).join(''):'<p class="muted">Chưa có bài kiểm tra nào.</p>';
 }
 function renderHome(){
  let h=getHistory();
  document.getElementById('homeCount').innerText='Số bài đã làm: '+h.length;
  if(h.length){
-  let percent=Math.round(h[0].score/h[0].total*100);
-  document.getElementById('homeScore').innerText='Điểm gần nhất: '+percent+'%';
-  document.getElementById('homeProgress').style.width=percent+'%';
+  let p=Math.round(h[0].score/h[0].total*100);
+  document.getElementById('homeScore').innerText='Điểm gần nhất: '+p+'%';
+  document.getElementById('homeProgress').style.width=p+'%';
  }else{
   document.getElementById('homeScore').innerText='Chưa có bài kiểm tra';
   document.getElementById('homeProgress').style.width='0%';
  }
 }
 function clearHistory(){
- if(confirm('Bạn có chắc muốn xóa lịch sử điểm trên thiết bị này?')){
+ if(confirm('Bạn có chắc muốn xóa lịch sử?')){
   localStorage.removeItem('sg_history');renderProgress();renderHome();
  }
 }
