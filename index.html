@@ -3,144 +3,323 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHIPGOKU STUDY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHIPGOKU STUDY 2.0</title>
 <style>
+:root{
+ --bg:#080d19;--panel:#111c30;--panel2:#172640;
+ --text:#edf3ff;--muted:#91a2bd;--blue:#55aaff;
+ --border:#263b5c;--green:#45d6a0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#eef3ff;font-family:Arial,sans-serif}
-header{padding:24px 7%;background:#101a30;border-bottom:1px solid #263858}
-.logo{font-size:26px;font-weight:900;color:#55aaff}
-header p{color:#9eacc4}
-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-button{border:0;padding:12px 17px;border-radius:9px;background:#1d3151;color:white;cursor:pointer;font-weight:bold}
-button:hover{background:#287bd5}
-main{max-width:1100px;margin:auto;padding:25px}
-.hero{padding:30px 0}
-.hero h1{font-size:38px;margin-bottom:10px}
-.hero span{color:#55aaff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#121e34;border:1px solid #273d60;border-radius:15px;padding:20px}
-.card h2{margin-top:0}
-.tag{color:#65b6ff;font-size:13px}
-.content{display:none;margin-top:25px}
-.content.active{display:block}
-.lesson{background:#172640;padding:15px;border-radius:10px;margin:12px 0}
-.question{margin:18px 0;padding:15px;background:#172640;border-radius:10px}
-label{display:block;padding:9px;cursor:pointer}
-#result{color:#65c4ff;font-weight:bold;margin-top:15px}
-footer{text-align:center;padding:30px;color:#71819c}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif}
+header{background:#101a2d;border-bottom:1px solid var(--border);
+ padding:20px 6%;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;color:var(--blue);letter-spacing:1px}
+.logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:3px;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+button{border:1px solid var(--border);background:#1a2a45;color:white;
+ padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:700;transition:.2s}
+button:hover,button.active{background:#287bd5;border-color:#287bd5}
+main{max-width:1150px;margin:auto;padding:28px 20px 60px}
+.page{display:none}.page.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:35px 28px;border:1px solid var(--border);border-radius:22px;
+ background:radial-gradient(circle at 85% 20%,#214c7b,transparent 38%),
+ linear-gradient(120deg,#14233c,#101a2d);margin-bottom:25px}
+.hero .tag{color:#76bdff;font-size:12px;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(30px,5vw,52px);margin:15px 0}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);line-height:1.7;max-width:650px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--border);
+ border-radius:17px;padding:20px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#428ed5}
+.card h3{margin-top:0}
+.card p,.muted{color:var(--muted);line-height:1.7}
+.icon{font-size:30px;margin-bottom:12px}
+.section-title{margin:30px 0 15px}
+.section-title p{color:var(--muted)}
+.lesson{background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:20px;margin:13px 0}
+.lesson h3{color:#82c3ff;margin-top:0}
+.lesson p{line-height:1.8;color:#c5d2e6}
+.formula{background:#0b1527;border-left:3px solid var(--blue);
+ padding:13px;border-radius:7px;margin:12px 0;color:#9bd0ff;
+ font-family:monospace;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#1c3555;color:#91caff;font-size:12px;margin:3px}
+.subject-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.question{background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:19px;margin:15px 0}
+.question p{font-weight:bold;line-height:1.6}
+.option{display:block;padding:12px;margin:8px 0;background:var(--panel2);
+ border-radius:9px;cursor:pointer;border:1px solid transparent}
+.option:hover{border-color:var(--blue)}
+.option input{margin-right:9px}
+#result{margin-top:20px;padding:18px;border-radius:12px;
+ background:#142b3a;line-height:1.8}
+input[type=search]{background:var(--panel2);color:white;
+ border:1px solid var(--border);padding:12px;border-radius:10px;width:100%;margin:12px 0}
+.progress{height:9px;background:#263650;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--green);width:0;transition:.3s}
+footer{text-align:center;color:#71819c;border-top:1px solid var(--border);
+ padding:28px}
+.hidden{display:none}
+@media(max-width:600px){
+ header{padding:15px}main{padding:18px 13px}
+ nav button{padding:9px;font-size:12px}
+ .hero{padding:23px 18px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">SHIPGOKU STUDY</div>
-<p>Nền tảng ôn luyện kiến thức lớp 11</p>
-<nav>
-<button onclick="show('home')">Trang chủ</button>
-<button onclick="show('math')">Toán học</button>
-<button onclick="show('physics')">Vật lý</button>
-<button onclick="show('chemistry')">Hóa học</button>
-<button onclick="show('quiz')">Trắc nghiệm</button>
-</nav>
+ <div class="top">
+  <div class="logo">SHIPGOKU STUDY<small>LEARN • PRACTICE • IMPROVE</small></div>
+  <span class="pill">GRADE 11 / SEMESTER 1</span>
+ </div>
+ <nav>
+  <button class="active" onclick="go('home',this)">Trang chủ</button>
+  <button onclick="go('theory',this)">Lý thuyết</button>
+  <button onclick="go('practice',this)">Ôn tập</button>
+  <button onclick="go('exam',this)">Kiểm tra</button>
+  <button onclick="go('progress',this)">Tiến độ</button>
+ </nav>
 </header>
 
 <main>
-<section id="home" class="content active">
-<div class="hero">
-<p class="tag">WELCOME TO SHIPGOKU STUDY</p>
-<h1>Học tập thông minh<br><span>Chinh phục lớp 11</span></h1>
-<p>Hệ thống kiến thức và luyện tập Toán – Lý – Hóa học kỳ 1.</p>
-</div>
-<div class="grid">
-<div class="card"><h2>📐 Toán học</h2><p>Hàm số lượng giác, dãy số, giới hạn và các kiến thức liên quan.</p><button onclick="show('math')">Học ngay</button></div>
-<div class="card"><h2>⚡ Vật lý</h2><p>Dao động, sóng và các kiến thức vật lý lớp 11.</p><button onclick="show('physics')">Học ngay</button></div>
-<div class="card"><h2>🧪 Hóa học</h2><p>Cân bằng hóa học, nitrogen và các kiến thức hóa học.</p><button onclick="show('chemistry')">Học ngay</button></div>
-</div>
+<section id="home" class="page active">
+ <div class="hero">
+  <div class="tag">WELCOME TO SHIPGOKU STUDY</div>
+  <h1>Học tập thông minh.<br><span>Chinh phục lớp 11.</span></h1>
+  <p>Nền tảng ôn luyện Toán, Vật lý và Hóa học. Học lý thuyết, luyện câu hỏi và kiểm tra kiến thức ngay trên một website.</p>
+  <button onclick="go('theory')">Bắt đầu học →</button>
+  <button onclick="go('exam')">Làm bài kiểm tra</button>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="icon">📐</div><h3>Toán học</h3><p>Lượng giác, dãy số, giới hạn và hình học không gian.</p><button onclick="go('theory');choose('math')">Học Toán</button></div>
+  <div class="card"><div class="icon">⚡</div><h3>Vật lý</h3><p>Dao động điều hòa, sóng và các đại lượng vật lý.</p><button onclick="go('theory');choose('physics')">Học Vật lý</button></div>
+  <div class="card"><div class="icon">🧪</div><h3>Hóa học</h3><p>Cân bằng hóa học, nitrogen, sulfur và hóa hữu cơ.</p><button onclick="go('theory');choose('chemistry')">Học Hóa</button></div>
+ </div>
+ <div class="section-title"><h2>📊 Kết quả học tập</h2><p>Thống kê điểm kiểm tra được lưu trên thiết bị này.</p></div>
+ <div class="card">
+  <h3 id="homeScore">Chưa có bài kiểm tra</h3>
+  <div class="progress"><div id="homeProgress"></div></div>
+  <p id="homeCount" class="muted">Số bài đã làm: 0</p>
+ </div>
 </section>
 
-<section id="math" class="content">
-<h1>📐 Toán học lớp 11</h1>
-<div class="lesson"><h3>1. Hàm số lượng giác</h3>
-<p>sin(x), cos(x), tan(x), cot(x) là các hàm số lượng giác cơ bản.</p>
-<p>sin²x + cos²x = 1</p></div>
-<div class="lesson"><h3>2. Dãy số</h3>
-<p>Dãy số là một hàm số xác định trên tập số nguyên dương.</p>
-<p>Cấp số cộng: uₙ = u₁ + (n - 1)d</p></div>
-<div class="lesson"><h3>3. Giới hạn</h3>
-<p>Giới hạn mô tả giá trị mà một dãy số hoặc hàm số tiến tới.</p></div>
+<section id="theory" class="page">
+ <h1>📚 Kho lý thuyết</h1>
+ <p class="muted">Chọn môn học để xem nội dung ôn tập.</p>
+ <div class="subject-buttons">
+  <button onclick="choose('math')">📐 Toán</button>
+  <button onclick="choose('physics')">⚡ Vật lý</button>
+  <button onclick="choose('chemistry')">🧪 Hóa học</button>
+ </div>
+ <div id="theoryContent"></div>
 </section>
 
-<section id="physics" class="content">
-<h1>⚡ Vật lý lớp 11</h1>
-<div class="lesson"><h3>1. Dao động điều hòa</h3>
-<p>x = A cos(ωt + φ)</p>
-<p>v = -ωA sin(ωt + φ)</p>
-<p>a = -ω²x</p></div>
-<div class="lesson"><h3>2. Sóng cơ</h3>
-<p>v = λf</p>
-<p>Trong đó λ là bước sóng, f là tần số và v là tốc độ truyền sóng.</p></div>
-<div class="lesson"><h3>3. Năng lượng dao động</h3>
-<p>W = ½mω²A²</p></div>
+<section id="practice" class="page">
+ <h1>✍️ Luyện tập theo môn</h1>
+ <p class="muted">Chọn môn để luyện câu hỏi và xem lời giải.</p>
+ <div class="subject-buttons">
+  <button onclick="startPractice('math')">Toán học</button>
+  <button onclick="startPractice('physics')">Vật lý</button>
+  <button onclick="startPractice('chemistry')">Hóa học</button>
+ </div>
+ <div id="practiceContent"></div>
 </section>
 
-<section id="chemistry" class="content">
-<h1>🧪 Hóa học lớp 11</h1>
-<div class="lesson"><h3>1. Cân bằng hóa học</h3>
-<p>Cân bằng hóa học là trạng thái cân bằng động của phản ứng thuận nghịch.</p></div>
-<div class="lesson"><h3>2. Nitrogen</h3>
-<p>Nitrogen có công thức phân tử N₂, chiếm phần lớn thể tích không khí.</p></div>
-<div class="lesson"><h3>3. Ammonia</h3>
-<p>NH₃ là chất khí có tính base yếu, tan tốt trong nước.</p></div>
+<section id="exam" class="page">
+ <h1>📝 Kiểm tra kiến thức</h1>
+ <p class="muted">Mỗi môn có 5 câu hỏi. Chọn đáp án và nộp bài để xem kết quả.</p>
+ <div class="subject-buttons">
+  <button onclick="startExam('math')">Kiểm tra Toán</button>
+  <button onclick="startExam('physics')">Kiểm tra Vật lý</button>
+  <button onclick="startExam('chemistry')">Kiểm tra Hóa</button>
+ </div>
+ <div id="examContent"></div>
 </section>
 
-<section id="quiz" class="content">
-<h1>📝 Trắc nghiệm kiến thức</h1>
-<p>Chọn đáp án đúng cho từng câu hỏi.</p>
-<form id="quizForm">
-<div class="question">
-<p><b>Câu 1:</b> Công thức lượng giác cơ bản là?</p>
-<label><input type="radio" name="q1" value="A"> A. sin²x + cos²x = 1</label>
-<label><input type="radio" name="q1" value="B"> B. sin x + cos x = 1</label>
-<label><input type="radio" name="q1" value="C"> C. sin x × cos x = 1</label>
-</div>
-<div class="question">
-<p><b>Câu 2:</b> Công thức vận tốc của sóng là?</p>
-<label><input type="radio" name="q2" value="A"> A. v = m/a</label>
-<label><input type="radio" name="q2" value="B"> B. v = λf</label>
-<label><input type="radio" name="q2" value="C"> C. v = F/s</label>
-</div>
-<div class="question">
-<p><b>Câu 3:</b> Công thức hóa học của ammonia là?</p>
-<label><input type="radio" name="q3" value="A"> A. NH₃</label>
-<label><input type="radio" name="q3" value="B"> B. NO₂</label>
-<label><input type="radio" name="q3" value="C"> C. N₂O</label>
-</div>
-<button type="submit">Nộp bài</button>
-</form>
-<div id="result"></div>
+<section id="progress" class="page">
+ <h1>📈 Tiến độ học tập</h1>
+ <div class="grid">
+  <div class="card"><p class="muted">Số bài đã làm</p><h2 id="total">0</h2></div>
+  <div class="card"><p class="muted">Điểm cao nhất</p><h2 id="best">0</h2></div>
+  <div class="card"><p class="muted">Điểm gần nhất</p><h2 id="last">0</h2></div>
+ </div>
+ <div class="section-title"><h2>Lịch sử kiểm tra</h2></div>
+ <div id="history"></div>
+ <button onclick="clearHistory()">Xóa lịch sử trên thiết bị</button>
 </section>
 </main>
 
-<footer>© 2026 SHIPGOKU STUDY | Học tập mỗi ngày</footer>
+<footer>© 2026 SHIPGOKU STUDY · LEARN EVERY DAY</footer>
 
 <script>
-function show(id){
-document.querySelectorAll('.content').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+const lessons={
+math:[
+['Hàm số lượng giác','Các hàm số lượng giác cơ bản gồm sin, cos, tan và cot.','sin²x + cos²x = 1','Hàm sin và cos có chu kỳ 2π. Hàm tan và cot có chu kỳ π. Khi giải phương trình lượng giác, cần chú ý điều kiện xác định.'],
+['Phương trình lượng giác','Phương trình lượng giác cơ bản thường gặp: sin x = a, cos x = a, tan x = a.','sin x = sin α ⇔ x = α + k2π hoặc x = π - α + k2π (k ∈ Z)','Khi giải cần xét điều kiện của a và viết đầy đủ họ nghiệm.'],
+['Dãy số và cấp số cộng','Dãy số là một hàm số xác định trên tập số nguyên dương. Cấp số cộng có hiệu giữa hai số hạng liên tiếp không đổi.','uₙ = u₁ + (n - 1)d','Tổng n số hạng đầu: Sₙ = n(u₁ + uₙ)/2.'],
+['Cấp số nhân','Cấp số nhân là dãy số mà tỉ số giữa hai số hạng liên tiếp không đổi.','uₙ = u₁ × qⁿ⁻¹','Nếu q ≠ 1 thì Sₙ = u₁(1 - qⁿ)/(1 - q).'],
+['Giới hạn','Giới hạn mô tả giá trị mà một dãy số hoặc hàm số tiến tới.','lim (1/n) = 0 khi n → +∞','Khi tính giới hạn, có thể sử dụng các quy tắc tổng, hiệu, tích và thương khi thỏa điều kiện.'],
+['Hình học không gian','Hai mặt phẳng có thể song song, trùng nhau hoặc cắt nhau. Đường thẳng song song mặt phẳng khi chúng không có điểm chung và đường thẳng không nằm trong mặt phẳng.','a ∥ (P) nếu a không thuộc (P) và tồn tại đường thẳng trong (P) song song với a','Cần phân biệt quan hệ song song giữa hai đường thẳng, đường thẳng với mặt phẳng và hai mặt phẳng.']
+],
+physics:[
+['Dao động điều hòa','Dao động điều hòa là dao động mà li độ biến thiên theo hàm sin hoặc cos của thời gian.','x = A cos(ωt + φ)','A là biên độ, ω là tần số góc, φ là pha ban đầu. Chu kỳ T = 2π/ω và tần số f = 1/T.'],
+['Vận tốc và gia tốc','Vận tốc và gia tốc trong dao động điều hòa thay đổi theo thời gian.','v = -ωA sin(ωt + φ)\\na = -ω²x','Ở vị trí cân bằng, tốc độ đạt cực đại. Ở hai biên, vận tốc bằng 0 và độ lớn gia tốc cực đại.'],
+['Năng lượng dao động','Cơ năng của con lắc lò xo lý tưởng được bảo toàn khi bỏ qua ma sát.','W = ½mω²A²','Động năng và thế năng chuyển hóa qua lại trong quá trình dao động.'],
+['Sóng cơ','Sóng cơ là sự lan truyền dao động cơ trong môi trường vật chất.','v = λf = λ/T','Sóng truyền năng lượng, không truyền vật chất theo phương truyền sóng.'],
+['Sóng âm','Âm là sóng cơ có thể truyền trong môi trường vật chất. Tai người thường nghe được âm có tần số khoảng 20 Hz đến 20 000 Hz.','v = λf','Độ cao liên quan đến tần số; độ to liên quan đến cường độ âm và cảm nhận của tai.'],
+['Giao thoa sóng','Giao thoa là hiện tượng hai sóng kết hợp gặp nhau tạo ra các vị trí dao động tăng cường hoặc triệt tiêu.','Hai nguồn kết hợp có cùng tần số và độ lệch pha không đổi theo thời gian.','Với hai nguồn cùng pha, điều kiện cực đại: d₂ - d₁ = kλ; cực tiểu: d₂ - d₁ = (k + ½)λ.']
+],
+chemistry:[
+['Cân bằng hóa học','Phản ứng thuận nghịch xảy ra theo hai chiều. Cân bằng hóa học là trạng thái tốc độ phản ứng thuận bằng tốc độ phản ứng nghịch.','v thuận = v nghịch','Khi đạt cân bằng, nồng độ các chất không đổi theo thời gian nếu điều kiện bên ngoài không đổi.'],
+['Nguyên lý chuyển dịch cân bằng','Khi một hệ cân bằng chịu tác động từ bên ngoài, cân bằng chuyển dịch theo chiều làm giảm tác động đó.','Các yếu tố: nồng độ, nhiệt độ, áp suất.','Chất xúc tác không làm chuyển dịch cân bằng, chỉ giúp hệ đạt cân bằng nhanh hơn.'],
+['Nitrogen','Nitrogen có công thức phân tử N₂, là thành phần chính của không khí.','N₂ có liên kết ba rất bền.','Nitrogen có thể phản ứng với hydrogen tạo ammonia trong điều kiện thích hợp.'],
+['Ammonia','Ammonia có công thức NH₃, là chất khí không màu, tan tốt trong nước và có tính base yếu.','NH₃ + H₂O ⇌ NH₄⁺ + OH⁻','Ammonia phản ứng với acid tạo muối ammonium. Ví dụ: NH₃ + HCl → NH₄Cl.'],
+['Sulfur và sulfur dioxide','Sulfur có nhiều số oxi hóa. Sulfur dioxide (SO₂) là oxide có tính acid.','SO₂ + H₂O ⇌ H₂SO₃','SO₂ có thể gây ô nhiễm không khí và góp phần hình thành mưa acid.'],
+['Đại cương hóa học hữu cơ','Hợp chất hữu cơ là hợp chất của carbon, trừ một số hợp chất đơn giản như CO, CO₂, muối carbonate.','Các loại công thức: phân tử, cấu tạo và thu gọn.','Phân loại hợp chất hữu cơ dựa vào thành phần nguyên tố và cấu tạo phân tử.']
+]
+};
+
+const questions={
+math:[
+['Nghiệm tổng quát của sin x = 0 là gì?',['x = kπ','x = π/2 + kπ','x = 2kπ + π/2'],'A','Sin x bằng 0 khi x là bội nguyên của π.'],
+['Công thức số hạng tổng quát cấp số cộng là?',['uₙ = u₁qⁿ','uₙ = u₁ + (n - 1)d','uₙ = u₁n²'],'B','Cấp số cộng có công sai d.'],
+['Nếu u₁ = 2, d = 3 thì u₄ bằng?',['8','9','11'],'C','u₄ = 2 + 3 × 3 = 11.'],
+['Giới hạn của 1/n khi n tiến tới vô cực là?',['0','1','Vô cực'],'A','Phân số có tử cố định và mẫu tiến tới vô cực có giới hạn bằng 0.'],
+['Chu kỳ của hàm số y = sin x là?',['π','2π','4π'],'B','Hàm sin có chu kỳ 2π.']
+],
+physics:[
+['Trong dao động điều hòa, gia tốc được tính bằng?',['a = ωx','a = -ω²x','a = ω²A'],'B','Gia tốc luôn hướng về vị trí cân bằng: a = -ω²x.'],
+['Công thức liên hệ chu kỳ và tần số là?',['T = 1/f','T = f','T = 2f'],'A','Chu kỳ là nghịch đảo của tần số.'],
+['Công thức tốc độ truyền sóng là?',['v = λf','v = λ/f','v = f/λ'],'A','Tốc độ bằng bước sóng nhân tần số.'],
+['Ở vị trí cân bằng của dao động điều hòa, đại lượng nào đạt cực đại?',['Thế năng','Tốc độ','Độ lớn li độ'],'B','Ở vị trí cân bằng, tốc độ đạt cực đại.'],
+['Sóng cơ truyền được trong môi trường nào?',['Chân không','Môi trường vật chất','Chỉ không khí'],'B','Sóng cơ cần môi trường vật chất để truyền.']
+],
+chemistry:[
+['Công thức hóa học của ammonia là?',['NH₃','NO₂','N₂O'],'A','Ammonia có công thức phân tử NH₃.'],
+['Tại trạng thái cân bằng hóa học, điều gì đúng?',['Phản ứng dừng hoàn toàn','Tốc độ thuận bằng tốc độ nghịch','Nồng độ các chất bằng nhau'],'B','Cân bằng hóa học là cân bằng động.'],
+['Chất xúc tác ảnh hưởng thế nào đến cân bằng?',['Làm cân bằng chuyển dịch','Không làm chuyển dịch cân bằng','Làm phản ứng nghịch biến mất'],'B','Chất xúc tác làm tăng tốc độ cả hai chiều.'],
+['Số oxi hóa của nitrogen trong NH₃ là?',['-3','+3','+5'],'A','Hydrogen có số oxi hóa +1 nên nitrogen là -3.'],
+['SO₂ thuộc loại hợp chất nào?',['Oxide acid','Oxide base','Muối'],'A','SO₂ là oxide acid, có thể tạo acid khi phản ứng với nước.']
+]
+};
+
+let currentSubject='math';
+let currentQuestions=[];
+let currentMode='exam';
+
+function go(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(id==='progress')renderProgress();
+ if(id==='home')renderHome();
+ window.scrollTo(0,0);
 }
-document.getElementById('quizForm').addEventListener('submit',function(e){
-e.preventDefault();
-const answers={q1:'A',q2:'B',q3:'A'};
-let score=0;
-for(let q in answers){
-const selected=document.querySelector('input[name="'+q+'"]:checked');
-if(selected && selected.value===answers[q]) score++;
+function choose(subject){
+ currentSubject=subject;
+ const names={math:'Toán học',physics:'Vật lý',chemistry:'Hóa học'};
+ let html='<h2>'+names[subject]+'</h2>';
+ lessons[subject].forEach((l,i)=>{
+  html+=`<article class="lesson">
+  <span class="pill">BÀI ${i+1}</span><h3>${l[0]}</h3>
+  <p>${l[1]}</p><div class="formula">${l[2].replaceAll('\\n','<br>')}</div>
+  <p>${l[3]}</p></article>`;
+ });
+ document.getElementById('theoryContent').innerHTML=html;
 }
-document.getElementById('result').innerText=
-'Bạn đạt '+score+'/3 câu đúng!';
-localStorage.setItem('shipgoku_score',score);
-});
+function startPractice(subject){
+ currentSubject=subject;currentMode='practice';
+ renderQuestions(subject,'practiceContent',false);
+}
+function startExam(subject){
+ currentSubject=subject;currentMode='exam';
+ renderQuestions(subject,'examContent',true);
+}
+function renderQuestions(subject,target,exam){
+ currentQuestions=questions[subject];
+ let html='<h2>'+({math:'📐 Toán học',physics:'⚡ Vật lý',chemistry:'🧪 Hóa học'}[subject])+'</h2>';
+ currentQuestions.forEach((q,i)=>{
+  html+=`<div class="question" id="q${i}">
+   <p>Câu ${i+1}. ${q[0]}</p>`;
+  q[1].forEach((op,j)=>{
+   html+=`<label class="option"><input type="radio" name="q${i}" value="${'ABC'[j]}"> ${'ABC'[j]}. ${op}</label>`;
+  });
+  html+=`<div class="muted hidden" id="explain${i}"></div></div>`;
+ });
+ html+=`<button onclick="submitAnswers('${target}',${exam})">${exam?'Nộp bài kiểm tra':'Kiểm tra đáp án'}</button>
+ <div id="${target}Result"></div>`;
+ document.getElementById(target).innerHTML=html;
+ document.getElementById(target).scrollIntoView({behavior:'smooth',block:'start'});
+}
+function submitAnswers(target,exam){
+ let score=0,details='';
+ currentQuestions.forEach((q,i)=>{
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  const correct=q[2];
+  const ok=selected&&selected.value===correct;
+  if(ok)score++;
+  details+=`<p><b>Câu ${i+1}:</b> ${ok?'✅ Đúng':'❌ Chưa đúng'}<br>
+  Đáp án: ${correct}. ${q[1]['ABC'.indexOf(correct)]}<br>
+  <span class="muted">${q[3]}</span></p>`;
+  document.getElementById('explain'+i).innerHTML=
+  `<p>${ok?'✅ Chính xác':'❌ Đáp án đúng: '+correct}<br>${q[3]}</p>`;
+  document.getElementById('explain'+i).classList.remove('hidden');
+ });
+ const percent=Math.round(score/currentQuestions.length*100);
+ document.getElementById(target+'Result').innerHTML=
+ `<div id="result"><h2>Kết quả: ${score}/${currentQuestions.length}</h2>
+ <h3>${percent}% chính xác</h3>${details}</div>`;
+ if(exam)saveResult(currentSubject,score,currentQuestions.length);
+}
+function getHistory(){
+ try{return JSON.parse(localStorage.getItem('sg_history')||'[]')}
+ catch(e){return []}
+}
+function saveResult(subject,score,total){
+ let history=getHistory();
+ history.unshift({subject,score,total,date:new Date().toLocaleString('vi-VN')});
+ localStorage.setItem('sg_history',JSON.stringify(history.slice(0,50)));
+ renderProgress();renderHome();
+}
+function renderProgress(){
+ let h=getHistory();
+ let scores=h.map(x=>x.score/x.total*10);
+ document.getElementById('total').innerText=h.length;
+ document.getElementById('best').innerText=scores.length?Math.max(...scores).toFixed(1):'0';
+ document.getElementById('last').innerText=scores.length?scores[0].toFixed(1):'0';
+ document.getElementById('history').innerHTML=h.length?h.map(x=>
+ `<div class="lesson"><b>${{math:'Toán',physics:'Vật lý',chemistry:'Hóa học'}[x.subject]}</b>
+ <span class="pill">${x.score}/${x.total} câu</span><p class="muted">${x.date}</p></div>`
+ ).join(''):'<p class="muted">Bạn chưa làm bài kiểm tra nào.</p>';
+}
+function renderHome(){
+ let h=getHistory();
+ document.getElementById('homeCount').innerText='Số bài đã làm: '+h.length;
+ if(h.length){
+  let percent=Math.round(h[0].score/h[0].total*100);
+  document.getElementById('homeScore').innerText='Điểm gần nhất: '+percent+'%';
+  document.getElementById('homeProgress').style.width=percent+'%';
+ }else{
+  document.getElementById('homeScore').innerText='Chưa có bài kiểm tra';
+  document.getElementById('homeProgress').style.width='0%';
+ }
+}
+function clearHistory(){
+ if(confirm('Bạn có chắc muốn xóa lịch sử điểm trên thiết bị này?')){
+  localStorage.removeItem('sg_history');renderProgress();renderHome();
+ }
+}
+choose('math');renderHome();
 </script>
 </body>
 </html>
